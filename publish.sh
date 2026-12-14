@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-VERSION="0.2.0"
-CHANGELOG="Rebuilt for Jellyfin 12"
+VERSION="0.2.1"
+CHANGELOG="Skip staff without a name instead of failing the metadata fetch"
 TARGET_ABI="12.0.0.0"
 FRAMEWORK="net10.0"
 
