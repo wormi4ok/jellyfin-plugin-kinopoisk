@@ -236,15 +236,17 @@ namespace Jellyfin.Plugin.Kinopoisk
             if (src is null)
                 return null;
 
+            var name = string.IsNullOrWhiteSpace(src.NameRu) ? src.NameEn : src.NameRu;
+            if (string.IsNullOrWhiteSpace(name))
+                return null;
+
             var res = new PersonInfo()
             {
-                Name = src.NameRu,
+                Name = name,
                 ImageUrl = src.PosterUrl,
                 Role = src.ProfessionText ?? null,
                 Type = src.ProfessionKey.ToPersonType()
             };
-            if (string.IsNullOrWhiteSpace(res.Name))
-                res.Name = src.NameEn ?? string.Empty;
             if (src.AdditionalProperties.TryGetValue("description", out var description))
                 res.Role = description as string;
 
